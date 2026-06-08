@@ -22,26 +22,14 @@
             border-radius: 50px;
             cursor: pointer;
         }
+        button:hover {
+            background: #ff7700;
+        }
     </style>
 </head>
 <body>
-    <button id="myButton">🔗 ПЕРЕЙТИ</button>
-
-    <script>
-        // Эта строчка будет брать ссылку из .env (через сервер друга)
-        fetch('/api/get-link')
-            .then(res => res.json())
-            .then(data => {
-                document.getElementById('myButton').onclick = () => {
-                    window.location.href = data.url;
-                };
-            })
-            .catch(() => {
-                // Если сервер не работает — кнопка просто ведет на Google
-                document.getElementById('myButton').onclick = () => {
-                    window.location.href = 'https://google.com';
-                };
-            });
-    </script>
+    <button onclick="window.location.href='https://google.com'">
+        🔗 ПЕРЕЙТИ
+    </button>
 </body>
 </html>
